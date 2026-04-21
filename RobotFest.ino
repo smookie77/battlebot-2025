@@ -1,10 +1,10 @@
 #include <Bluepad32.h>
 #define R_SPEED 26
 #define L_SPEED 25
-#define L_BRK 16
-#define L_DIR 4
-#define R_BRK 15
-#define R_DIR 13
+#define L_BRK 12
+#define L_DIR 14
+#define R_BRK 27
+#define R_DIR 33
 #define MAX_SPEED 128
 GamepadPtr myGamepad = nullptr;
 int leftX = 0;
@@ -77,8 +77,8 @@ void drive() {
     analogWrite(L_BRK, 0);
     analogWrite(R_BRK, 0);
   }
-  ledcWrite(L_SPEED, lSpeed);
-  ledcWrite(R_SPEED, rSpeed);
+  analogWrite(L_SPEED, lSpeed);
+  analogWrite(R_SPEED, rSpeed);
   delay(10);
 }
 void setup() {
@@ -92,11 +92,11 @@ void setup() {
   pinMode(L_DIR, OUTPUT);
   pinMode(R_DIR, OUTPUT);
 
-  ledcSetup(0, 10000, 8);      
-  ledcAttachPin(R_SPEED, 0);
+  // ledcSetup(0, 20000, 8);      
+  // ledcAttachPin(R_SPEED, 0);
 
-  ledcSetup(1, 10000, 8);
-  ledcAttachPin(L_SPEED, 1);
+  // ledcSetup(1, 20000, 8);
+  // ledcAttachPin(L_SPEED, 1);
   Serial.println("Ready.");
 }
 void loop() {
