@@ -1,0 +1,17 @@
+# KiCad backups and temp files
+*-backups/
+*.bak
+*.bck
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-cache.lib
+*.kicad_prl
+fp-info-cache
+~*.lck
+*.lck
+_autosave-*
+\#auto_saved_files#
+
+# Local outputs (commit only release outputs in fab/)
+*.zip
+.history/
